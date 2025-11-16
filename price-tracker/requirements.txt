@@ -1,0 +1,13 @@
+# Flask and API dependencies
+Flask==3.0.0
+flask-cors==4.0.0
+
+# Web scraping
+requests==2.31.0
+beautifulsoup4==4.12.2
+
+# Scheduling
+APScheduler==3.10.4
+
+# Database (SQLite is built-in to Python)
+# No additional packages needed for SQLite

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Price Tracker Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💰 Price Tracker Dashboard</h1>
+            <p class="subtitle">Track prices from Takealot and Amazon</p>
+        </header>
+
+        <!-- Add Product Section -->
+        <section class="add-product-section">
+            <h2>Add New Product</h2>
+            <div class="add-product-form">
+                <input
+                    type="text"
+                    id="productUrl"
+                    placeholder="Paste Takealot or Amazon product URL here..."
+                    class="url-input"
+                />
+                <button onclick="addProduct()" class="btn btn-primary">
+                    Add Product
+                </button>
+            </div>
+            <div id="addProductMessage" class="message"></div>
+        </section>
+
+        <!-- Statistics Section -->
+        <section class="stats-section">
+            <div class="stat-card">
+                <div class="stat-value" id="totalProducts">0</div>
+                <div class="stat-label">Products Tracked</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="priceDrops">0</div>
+                <div class="stat-label">Active Deals</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="totalSavings">$0.00</div>
+                <div class="stat-label">Potential Savings</div>
+            </div>
+        </section>
+
+        <!-- Products Section -->
+        <section class="products-section">
+            <div class="section-header">
+                <h2>Tracked Products</h2>
+                <button onclick="refreshAllProducts()" class="btn btn-secondary">
+                    Refresh All
+                </button>
+            </div>
+            <div id="productsContainer" class="products-grid">
+                <div class="loading">Loading products...</div>
+            </div>
+        </section>
+
+        <!-- Price History Modal -->
+        <div id="historyModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="modalProductName">Price History</h2>
+                    <span class="close" onclick="closeModal()">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <canvas id="priceChart"></canvas>
+                    <div id="historyDetails" class="history-details"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
